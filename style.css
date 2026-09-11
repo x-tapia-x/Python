@@ -1,0 +1,121 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #f0f3f8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.schedule-container {
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 1200px;
+  overflow: hidden;
+}
+
+.header-title {
+  background: linear-gradient(90deg, #e61c52 0%, #ff4b6e 100%);
+  color: #ffffff;
+  font-size: 1.6rem;
+  font-weight: 800;
+  text-align: center;
+  padding: 18px;
+  letter-spacing: 1px;
+}
+
+.table-wrapper {
+  padding: 20px;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 8px 10px;
+}
+
+th {
+  color: #4a5568;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 10px 5px;
+  text-align: center;
+}
+
+.day-header {
+  color: #4a5568;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-align: center;
+  vertical-align: middle;
+  padding-right: 10px;
+}
+
+td {
+  text-align: center;
+  vertical-align: middle;
+  height: 80px;
+  min-width: 110px;
+}
+
+/* Tarjetas de Asignaturas */
+.card {
+  border-radius: 10px;
+  padding: 12px 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  color: #ffffff;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.card strong {
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.card span {
+  font-size: 0.75rem;
+  font-weight: 400;
+  opacity: 0.95;
+}
+
+/* Colores de Asignaturas */
+.purple { background-color: #8b5cf4; }
+.teal   { background-color: #10b982; }
+.orange { background-color: #ff9100; }
+.grey   { background-color: #9ca2ae; }
+.blue   { background-color: #0384c6; }
+.magenta{ background-color: #e6399b; }
+.cyan   { background-color: #38b6ff; }
+.red    { background-color: #ff4d4d; }
+
+/* Celdas Especiales (BUENOS DÍAS y RECREO) */
+.special-col {
+  width: 45px;
+}
+
+.special-cell {
+  background-color: #edf2f7;
+  color: #5b6b7c;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  border-radius: 8px;
+  min-width: 45px;
+  line-height: 1.2;
+}
