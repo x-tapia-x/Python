@@ -48,6 +48,8 @@ def letra_a_color(letra):
             color = f"{NEGRO}N{RESET}"
         case 'F':
             color = f"{FUCSIA}F{RESET}"
+        case _:
+            color = letra
     return color;
 
 def validar_texto_intento(intento):
@@ -60,6 +62,35 @@ def validar_texto_intento(intento):
             return False
     return True
 
+def eliminar_color(letra, colores):
+    pos = colores.index(letra)
+    colores[pos]="*"
+
+def validar_posicion(intento, colores, resultado):
+    
+    for letra, color, cont in zip(intento, colores, range(0,5)):
+        # rint(f"Letra: {letra} - Color: {color} - Contador {cont}")
+        if(letra == color):
+            resultado[cont]=color
+            eliminar_color(letra, colores)
+        else:
+            resultado[cont]="-"
+    return resultado
+            
+def validar_color(intento, colores, resultado):
+    # RFZVN
+    for i in range(0,5):
+        letra = intento[i]
+        # print(f"Letra {i}: {letra}")
+        # print(f"Validando color... en {colores}")
+        if(letra in colores):
+            # print(f"{letra} esta en {colores}")
+            # print(f"Colores quedan {colores}")
+            eliminar_color(letra, colores)
+            resultado[i]="?"
+    return resultado
+            
+            
 fichas:list[list[str]] = [["R","A","Z","V","B","N","F"],["R","A","Z","V","B","N","F"]]
 
 colores:str = []
@@ -67,54 +98,37 @@ ttl_colores:int = 5
 for i in range(ttl_colores):
     colores.append(colorAleatorio(fichas))
 
-# colores = ['R', 'Z', 'F', 'Z', 'N']
-# print(f"Colores {colores}")
 
 intentos:int = 6
+intentosUsados:int = 0
 ganado:bool = False;
 
-while(intentos>0):
-    intento:str=input(f"Intento Nº{intentos}: ")
+
+
+while(intentosUsados<intentos):
+    intento:str=input(f"\nIntento Nº{intentosUsados+1}: ")
     letras:str = ""
     
-    resultado:str=""
-    resultado2:str=""
+    resultado = ['','','','','']
     if(validar_texto_intento(intento)):
+        intentosUsados=intentosUsados+1
         colores_comprobar = colores.copy()
-        cont_color=0
-        for letra in intento:
-            # ZAVNB
-            color = colores_comprobar[cont_color]
-            # print(letra + " -- "+color)
-            if(letra == color):
-                # print("Son iguales")
-                resultado=resultado+letra_a_color(color)
-                resultado2 = resultado2 + color
-                pos = colores_comprobar.index(letra)
-                colores_comprobar[pos]="*"
-                # print(colores_comprobar)
-            else:
-                if(letra in colores_comprobar):
-                    resultado=resultado+ acertado_color
-                    resultado2 = resultado2 + acertado_color
-                    pos = colores_comprobar.index(letra)
-                    colores_comprobar[pos]="*"
-                    # print("letra: "+letra)
-                    # print(colores_comprobar)
-                else:
-                    resultado=resultado+  no_acertado  
-                    resultado2 = resultado2 + no_acertado
-            cont_color  = cont_color + 1
-        # print("=============================")
-        print(list(intento))
-        print(list(resultado2))
         
-        colores_str = "".join(colores)
-        # print(intento +" --- "+colores_str)
-        if(intento==colores_str):
+        resultado = validar_posicion(intento, colores_comprobar, resultado);
+        # print(f"Validado Posicion: {resultado}")
+        resultado = validar_color(intento, colores_comprobar, resultado);
+        # print(f"Validado Color: {resultado}")
+        
+        print(intento)
+        resultado_con_color:str = ""
+        for c in resultado:
+            resultado_con_color=resultado_con_color+letra_a_color(c)
+            
+        print(resultado_con_color)
+        
+        if(list(intento)==colores):
             ganado=True
-            break;
-        intentos=intentos-1
+            break;        
     else:
         print("Por favor, introduce de nuevo")
         
@@ -123,6 +137,7 @@ if(ganado):
     print("Has ganado")
 else:
     print("Lo siento, has perdido!")
+    print(f"La combinación era: {colores}")
             
     
     
