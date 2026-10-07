@@ -81,13 +81,15 @@ def validar_color(intento, colores, resultado):
     # RFZVN
     for i in range(0,5):
         letra = intento[i]
-        # print(f"Letra {i}: {letra}")
-        # print(f"Validando color... en {colores}")
-        if(letra in colores):
-            # print(f"{letra} esta en {colores}")
-            # print(f"Colores quedan {colores}")
-            eliminar_color(letra, colores)
-            resultado[i]="?"
+        # print(letra)
+        if(resultado[i]=="-"):
+            # print(f"Letra {i}: {letra}")
+            # print(f"Validando color... en {colores}")
+            if(letra in colores):
+                # print(f"{letra} esta en {colores}")
+                # print(f"Colores quedan {colores}")
+                eliminar_color(letra, colores)
+                resultado[i]="?"
     return resultado
             
             
