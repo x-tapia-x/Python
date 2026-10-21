@@ -169,7 +169,7 @@ while len(personasApuntadas) > topeAforo:
         
     pos: int = 0
 
-    for i in range(0, len(personasApuntadas)):
+    for i in range(len(personasApuntadas)):
         if personasApuntadas[i][0].lower() >= letra.lower():
             pos = i
             break
