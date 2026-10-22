@@ -1,4 +1,25 @@
-personasApuntadas: list[str] = [
+import random
+import string
+from time import sleep
+
+
+def generar_letra():
+    # Retorna una letra aleatoria entre la A-Z y a-z
+    letra = random.choice(string.ascii_letters)
+    # string.ascii_uppercase --> solo mayusculas
+    # string.ascii_lowercase --> solo minusculas
+    return letra.upper()
+
+
+def pos_encontrado(lista_personas: list, letra):
+    # Busca la posicion de la PRIMERA persona en la lista cuyo nombre empiece por la letra o superior a esta
+    for i in range(len(lista_personas)):
+        if lista_personas[i][0].lower() >= letra.lower():
+            print(f"{lista_personas[i]}  |  {lista_personas[i][0].lower()} >= {letra.lower()}")
+            return i
+    return -1
+
+gran_lista: list[str] = [
     # --- Bloque 1: 30 nombres ---
     "Lucía García",
     "Carlos Rodríguez",
@@ -63,7 +84,7 @@ personasApuntadas: list[str] = [
     "Marina Calvo",
     "Iván Gallego",
     "Ariadna Vidal",
-    "Óscar León",
+    "Oscar León",
     "Nerea Herrera",
     "Marcos Peña",
     "Inés Flores",
@@ -123,73 +144,327 @@ personasApuntadas: list[str] = [
     "Daniel Calatayud",
     "Iker Toaquiza",
     "Edwin Sarmiento",
-    "Franklin Bonilla",
+    "Jose Arriagacls",
     "Karoll Guzman",
     "Rosa Rodriguez",
 ]
 
-# Comprobaciones útiles
-print(f"Total de nombres en la lista: {len(personasApuntadas)}")
-print(f"Nombres únicos (sin duplicados): {len(set(personasApuntadas))}")
-
-import random
-import string
-
-# string.ascii_letters contiene todas las letras: 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
-
-
-listaDeEspera:list[str] =[]
-
-topeAforo = 25
-
-
-personasApuntadas = list(set(personasApuntadas))
-personasApuntadas.sort()
-print("Personas ordenadas: ")
-print(personasApuntadas)
-
-letrasSeleccionadas:list[str]=[]
-
-while len(personasApuntadas) > topeAforo:
-    letra = random.choice(string.ascii_letters)
-    letra = letra.upper()
-    print(f"LETRA RANDOM {letra}")
-    while len(letrasSeleccionadas) != 0 and letra < letrasSeleccionadas[-1]:
-        # len(letrasSeleccionadas) != 0 para validad que tengo letras en la lista, inicalmente no tenremos nad apor eso pongo esto
-        # letra < letrasSeleccionadas[-1] para que la nueva letra aleatoria no sea menor a la actual <= vendría mejor para que no se produzca bucle
-        print(f"Letra '{letra}' no válida (es anterior o igual a '{letrasSeleccionadas[-1]}'). Generando otra...")
-        letra = random.choice(string.ascii_letters)
-        letra = letra.upper()
+daw: list[str] = [
+    "Kevin Jose Arriaga Hernandez",
+    "Joan Ismael Ayala Rodriguez",
+    "Luis Enrique Cabrera Lora",
+    "Daniel Calatayud Ardila",
+    "David Calle Díaz",
+    "Alicia Diego Díaz",
+    "Bryan Isaac Espinoza Chispon",
+    "Sara Aelyn Garay Bocanegra",
+    "Karoll Daniela Guzman Trejos",
+    "Carlos Alejandro Montaño Guzman",
+    "Aarón Morales Gómez",
+    "Adrián Ratia Colomer",
+    "Sebastian Saco Saba",
+    "Edwin Alexander Sarmiento Cerda",
+    "Giorgi Siradze",
+    "Iker Marcelo Toaquiza Romero",
+    "Geison Alexander Tapia Carrera",
+    "Rosa Rodriguez García",
+    "Yolanda Barrios",
+    "Begoña Lopez",
     
-    print(f"Letra aleatoria válida: {letra}")
-    letrasSeleccionadas.append(letra)
-    print("LETRAS")
-    print(letrasSeleccionadas)
+    # repetidos
+    "Yolanda Barrios",
+    "Daniel Calatayud Ardila",
+    "Karoll Daniela Guzman Trejos",
+    "Sara Aelyn Garay Bocanegra",
+    "Yolanda Barrios",
+    "Carlos Alejandro Montaño Guzman",
+    "Sara Aelyn Garay Bocanegra",
+    "Yolanda Barrios"
+]
+
+otras_personas: list[str] = [
+    # --- A ---
+    "Adrián Alonso",
+    "Alejandro Aguilar",
+    "Alicia Álvarez",
+    # --- B ---
+    "Beatriz Blanco",
+    "Berta Bravo",
+    "Bruno Benítez",
+    # --- C ---
+    "Carla Cabrera",
+    "Carlos Castro",
+    "Claudia Cruz",
+    "César Cano",
+    # --- D ---
+    "Daniel Díaz",
+    "Daniela Díez",
+    "David Domínguez",
+    # --- E ---
+    "Elena Esteban",
+    "Eric Espinoza",
+    "Eva Escudero",
+    # --- F ---
+    "Fabián Ferrer",
+    "Felipe Flores",
+    "Fernando Fernández",
+    "Fiona Fuentes",
+    # --- G ---
+    "Gabriel Guerrero",
+    "Gemma Gómez",
+    "Gonzalo García",
+    # --- H ---
+    "Helena Hidalgo",
+    "Hugo Hernández",
+    "Héctor Herrero",
+    # --- I ---
+    "Iker Ibáñez",
+    "Inés Iglesias",
+    "Iván Izquierdo",
+    # --- J ---
+    "Javier Jiménez",
+    "Joana Pastor",
+    "Jorge Jarque",
+    "Julia Juárez",
+    # --- K ---
+    "Karina König",
+    "Kevin Krauss",
+    "Kilian Klein",
+    # --- L ---
+    "Laura Lara",
+    "Lucas Lozano",
+    "Lucía López",
+    # --- M ---
+    "Manuel Muñoz",
+    "María Martínez",
+    "Mario Medina",
+    "Marta Molina",
+    # --- N ---
+    "Natalia Navarro",
+    "Nico Nieto",
+    "Nuria Núñez",
+    # --- O ---
+    "Olga Ortiz",
+    "Omar Osorio",
+    "Oscar Ortega",
+    # --- P ---
+    "Pablo Pérez",
+    "Patricia Peña",
+    "Paula Prieto",
+    "Pelayo Pascual",
+    # --- Q ---
+    "Quelia Quirós",
+    "Quentin Quintero",
+    "Quim Quintana",
+    # --- R ---
+    "Rocío Rodríguez",
+    "Rosa Ruiz",
+    "Rubén Ramos",
+    # --- S ---
+    "Sara Santos",
+    "Sergio Serrano",
+    "Silvia Soler",
+    "Sofía Sánchez",
+    # --- T ---
+    "Tania Trujillo",
+    "Teresa Tapia",
+    "Tomás Torres",
+    # --- U ---
+    "Unai Ureña",
+    "Urbano Ulloa",
+    "Ursula Ugarte",
+    # --- V ---
+    "Valentin Vicens",
+    "Valeria Vázquez",
+    "Vera Vega",
+    "Víctor Vidal",
+    # --- W ---
+    "Walter White",
+    "Wanda Weber",
+    "Wendy Williams",
+    # --- X ---
+    "Xavier Ximénez",
+    "Xenia Xu",
+    "Ximena Xi",
+    # --- Y ---
+    "Yago Yepes",
+    "Yazmín Yu",
+    "Yolanda Yáñez",
+    # --- Z ---
+    "Zaira Zúñiga",
+    "Zacarías Zambrano",
+    "Zoe Zapata",
+]
+
+personas_z: list[str] = [
+    # --- A-Y: 2 nombres por letra ---
+    "Aaron Morales",
+    "Adrián Alonso",
+    "Beatriz Blanco",
+    "Bruno Benítez",
+    "Carlos Castro",
+    "Claudia Cruz",
+    "Daniel Díaz",
+    "David Domínguez",
+    "Elena Esteban",
+    "Eva Escudero",
+    "Felipe Flores",
+    "Fernando Fernández",
+    "Gabriel Guerrero",
+    "Gonzalo García",
+    "Helena Hidalgo",
+    "Hugo Hernández",
+    "Iker Ibáñez",
+    "Inés Iglesias",
+    "Javier Jiménez",
+    "Julia Juárez",
+    "Kevin Krauss",
+    "Kilian Klein",
+    "Laura Lara",
+    "Lucía López",
+    "Manuel Muñoz",
+    "María Martínez",
+    "Natalia Navarro",
+    "Nuria Núñez",
+    "Omar Osorio",
+    "Oscar Ortega",
+    "Pablo Pérez",
+    "Paula Prieto",
+    "Quentin Quintero",
+    "Quim Quintana",
+    "Rocío Rodríguez",
+    "Rubén Ramos",
+    "Sara Santos",
+    "Silvia Soler",
+    "Tania Trujillo",
+    "Tomás Torres",
+    "Unai Ureña",
+    "Ursula Ugarte",
+    "Valeria Vázquez",
+    "Víctor Vidal",
+    "Walter White",
+    "Wanda Weber",
+    "Xavier Ximénez",
+    "Xenia Xu",
+    "Yago Yepes",
+    "Yolanda Yáñez",
+    # --- 30 Nombres con 'Z' ---
+    "Zacarías Zambrano",
+    "Zacharias Zeller",
+    "Zahira Zerpa",
+    "Zahra Zeroual",
+    "Zaid Zakar",
+    "Zaida Zamora",
+    "Zaira Zúñiga",
+    "Zakir Zarza",
+    "Zaldaña Zepeda",
+    "Zamar Zaporozhets",
+    "Zandor Zabala",
+    "Zaratustra Zas",
+    "Zarek Zaidman",
+    "Zazil Zavala",
+    "Zekeriya Zengin",
+    "Zenaida Zurbano",
+    "Zenia Zaragoza",
+    "Zenón Zorzano",
+    "Zero Zubieta",
+    "Zeus Zorrilla",
+    "Zidan Zidane",
+    "Zigor Zarautz",
+    "Zita Zabaleta",
+    "Zoe Zapata",
+    "Zoilo Zunzunegui",
+    "Zoraida Zafra",
+    "Zosimo Zabala",
+    "Zuleika Zurita",
+    "Zulema Zalazar",
+    "Zulima Zunino",
+]
+
+lista_de_espera: list[str] = []
+TOPE_AFORO = 25
+personas_apuntadas = otras_personas
+
+print(f"Total de nombres en la lista: {len(personas_apuntadas)}")
+personas_apuntadas = set(personas_apuntadas)
+print(f"Nombres únicos (sin duplicados): {len(personas_apuntadas)}")
+personas_apuntadas = list(personas_apuntadas)
+personas_apuntadas.sort()
+print("Personas ordenadas: ")
+print("-" * 40)
+print(personas_apuntadas)
+print("-" * 40)
+
+letras_seleccionadas: list[str] = []
+
+while len(personas_apuntadas) > TOPE_AFORO:
+    letra = generar_letra()
+    print(f"LETRA ALEATORIA: {letra}")
+    while len(letras_seleccionadas) != 0 and letra <= letras_seleccionadas[-1]:
+        """Si vuelve a salir una letra repetira o es inferior ALBATECICAMENTE seguimos en este bucle hasta que no lo sea"""
+        # len(letras_seleccionadas) != 0 para validar que tengo letras en la lista, inicalmente no tendremos nada
+        # letra <= letras_seleccionadas[-1] para que la nueva letra aleatoria no sea menor o igual a la actual
         
-    pos: int = 0
+        print(
+            f"Letra '{letra}' no válida (es anterior o igual a '{letras_seleccionadas[-1]}'). Generando otra..."
+        )
+        letra = generar_letra()
+        print(f"LETRA INTENTO: {letra}")
+        sleep(3)
+        
+        # Falta validar si la letra es Z y son más de 25 personas que empieza su nombre por Z, en ese caso el bucle sería infinito
+        # PORQUE LA CONDICION NO CUBRE EL HECHO DE QUE NO HAY LETRA MAYOR A Z, 
+        # y que si la cantidad de personas que tienen la misma letra(sea Z, Y ....) es mayor al tope tambien daria bucle infinito
+        
+        # if letra == "Z" && letras_seleccionadas[-1] == "Z":
+            # si letra es Z y la ultima era Z quiere decir que todos los nombres en la lista empiezan por Z y sobrepasan el tope
+        # pero sigue faltando en el caso de que Y/W/X... tengan más del tope
+        
+        
+                
 
-    for i in range(len(personasApuntadas)):
-        if personasApuntadas[i][0].lower() >= letra.lower():
-            pos = i
-            break
-    # print(f"Encontrado en: {pos}")
+    print(f"LETRA ALEATORIA VÁLIDA: {letra}")
+    pos: int = pos_encontrado(personas_apuntadas,letra)
+    if pos == -1:
+        print(
+            "No se han encontrado nombres con esa inicial ni posteriores a esa inicial"
+        )
+        # si no se encuentran nombres con esa letra, no añadimos esa letra como letra seleccinada, seguimos en el bucle
+    else:
+        print(f"Encontrado en: {pos}/{len(personas_apuntadas)}")
+        letras_seleccionadas.append(letra)
+        print("LETRAS YA SELECCIONADAS")
+        print(letras_seleccionadas)
+        print("======= Lista de espera")
+        lista_de_espera.extend(personas_apuntadas[:pos])
+        # Se envían a la lista de espera las personas anteriores a 'pos
+        print("-" * 20)
+        print(lista_de_espera)
+        print("-" * 20)
 
-    print("======= Lista de espera")
-    listaDeEspera.extend(personasApuntadas[:pos])
-    print(listaDeEspera)
-    personasApuntadas = personasApuntadas[pos:]
-    print("======= Personas apuntadas")
-    print(personasApuntadas)
-    if len(personasApuntadas) > topeAforo:        
-        print("Estas personas superan el tope, volvemos a seleccionar")
+        print()
+        personas_apuntadas = personas_apuntadas[pos:]
+        # Se conservan las personas a partir de 'pos'. Incluye a 'pos'
+        print("======= Personas apuntadas")
+        print("-" * 20)
+        print(personas_apuntadas)
+        print("-" * 20)
 
-if(personasApuntadas==topeAforo):
+        if len(personas_apuntadas) > TOPE_AFORO:
+            print(
+                f"AUN NO! Estas personas superan el tope({len(personas_apuntadas)}/{TOPE_AFORO}), volvemos a seleccionar"
+            )
+
+    sleep(5)
+    print()
+
+if personas_apuntadas == TOPE_AFORO:
     print("Aforo Completo")
 else:
-    print("Aforo incompleto, agregamos la lista")
-    faltan = topeAforo - len(personasApuntadas)
-    personasApuntadas.extend(listaDeEspera[:faltan])            
-print("="*20)
-print("Finalmente hemos obtenido esta lista")
-for i, persona in enumerate(personasApuntadas):
-    print(f"{i}): {persona}")
+    print(f"Aforo incompleto({len(personas_apuntadas)}/{TOPE_AFORO}), agregamos la lista")
+    faltan = TOPE_AFORO - len(personas_apuntadas)
+    personas_apuntadas.extend(lista_de_espera[:faltan])
+print("=" * 40)
+print("Finalmente hemos obtenido esta lista de espera")
+for i, persona in enumerate(personas_apuntadas):
+    print(f"{i + 1}): {persona}")
