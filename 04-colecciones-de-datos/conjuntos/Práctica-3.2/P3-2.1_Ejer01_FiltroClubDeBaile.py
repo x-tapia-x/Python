@@ -147,9 +147,6 @@ personasApuntadas = list(set(personasApuntadas))
 personasApuntadas.sort()
 print("Personas ordenadas: ")
 print(personasApuntadas)
-#
-# while(len(aforo>topeAforo)):
-
 
 letrasSeleccionadas:list[str]=[]
 
@@ -158,6 +155,8 @@ while len(personasApuntadas) > topeAforo:
     letra = letra.upper()
     print(f"LETRA RANDOM {letra}")
     while len(letrasSeleccionadas) != 0 and letra < letrasSeleccionadas[-1]:
+        # len(letrasSeleccionadas) != 0 para validad que tengo letras en la lista, inicalmente no tenremos nad apor eso pongo esto
+        # letra < letrasSeleccionadas[-1] para que la nueva letra aleatoria no sea menor a la actual <= vendría mejor para que no se produzca bucle
         print(f"Letra '{letra}' no válida (es anterior o igual a '{letrasSeleccionadas[-1]}'). Generando otra...")
         letra = random.choice(string.ascii_letters)
         letra = letra.upper()
