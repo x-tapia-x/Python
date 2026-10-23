@@ -1,13 +1,10 @@
 import random
-import string
 from time import sleep
 
 
-def generar_letra():
-    # Retorna una letra aleatoria entre la A-Z y a-z
-    letra = random.choice(string.ascii_letters)
-    # string.ascii_uppercase --> solo mayusculas
-    # string.ascii_lowercase --> solo minusculas
+def generar_letra(inicio: int, fin: int):
+    print(f"Generando aleatorio {chr(inicio).upper()}-{chr(fin).upper()}:")
+    letra = chr(random.randint(inicio, fin))
     return letra.upper()
 
 
@@ -15,9 +12,12 @@ def pos_encontrado(lista_personas: list, letra):
     # Busca la posicion de la PRIMERA persona en la lista cuyo nombre empiece por la letra o superior a esta
     for i in range(len(lista_personas)):
         if lista_personas[i][0].lower() >= letra.lower():
-            print(f"{lista_personas[i]}  |  {lista_personas[i][0].lower()} >= {letra.lower()}")
+            print(
+                f"{lista_personas[i]}  |  {lista_personas[i][0].lower()} >= {letra.lower()}"
+            )
             return i
     return -1
+
 
 gran_lista: list[str] = [
     # --- Bloque 1: 30 nombres ---
@@ -170,7 +170,6 @@ daw: list[str] = [
     "Rosa Rodriguez García",
     "Yolanda Barrios",
     "Begoña Lopez",
-    
     # repetidos
     "Yolanda Barrios",
     "Daniel Calatayud Ardila",
@@ -179,7 +178,7 @@ daw: list[str] = [
     "Yolanda Barrios",
     "Carlos Alejandro Montaño Guzman",
     "Sara Aelyn Garay Bocanegra",
-    "Yolanda Barrios"
+    "Yolanda Barrios",
 ]
 
 otras_personas: list[str] = [
@@ -381,9 +380,179 @@ personas_z: list[str] = [
     "Zulima Zunino",
 ]
 
+personas_a: list[str] = [
+    "Abril",
+    "Adela",
+    "Adolfo",
+    "Adrian",
+    "Agustin",
+    "Ainhoa",
+    "Aitor",
+    "Alba",
+    "Albert",
+    "Alberto",
+    "Aldo",
+    "Alejandra",
+    "Alejandro",
+    "Alejo",
+    "Alex",
+    "Alexander",
+    "Alexandra",
+    "Alexis",
+    "Alfonso",
+    "Alicia",
+    "Almudena",
+    "Alonso",
+    "Alvaro",
+    "Amalia",
+    "Amador",
+    "Amanda",
+    "Amaya",
+    "Amelia",
+    "Amparo",
+    "Ana",
+    "Anabel",
+    "Anastasia",
+    "Ander",
+    "Andra",
+    "Andrea",
+    "Andres",
+    "Angel",
+    "Angela",
+    "Angeles",
+    "Anibal",
+    "Anna",
+    "Antonio",
+    "Antonia",
+    "Araceli",
+    "Ariadna",
+    "Ariel",
+    "Armando",
+    "Arnaldo",
+    "Arturo",
+    "Asuncion",
+]
+
+personas_r: list[str] = [
+    # 82 personas (A - Q)
+    "Adela",
+    "Adrian",
+    "Ainhoa",
+    "Alba",
+    "Alberto",
+    "Alejandro",
+    "Alicia",
+    "Alvaro",
+    "Ana",
+    "Andres",
+    "Angel",
+    "Antonio",
+    "Beatriz",
+    "Belén",
+    "Bernardo",
+    "Borja",
+    "Bruno",
+    "Camila",
+    "Carla",
+    "Carlos",
+    "Carmen",
+    "César",
+    "Clara",
+    "Cristian",
+    "Daniel",
+    "David",
+    "Diego",
+    "Elena",
+    "Elisa",
+    "Emilio",
+    "Enrique",
+    "Eric",
+    "Eva",
+    "Fabián",
+    "Felipe",
+    "Fernando",
+    "Francisco",
+    "Gabriel",
+    "Gonzalo",
+    "Guillermo",
+    "Hector",
+    "Hugo",
+    "Inés",
+    "Irene",
+    "Ismael",
+    "Ivan",
+    "Jaime",
+    "Javier",
+    "Jesús",
+    "Joaquín",
+    "Jorge",
+    "José",
+    "Juan",
+    "Julia",
+    "Laura",
+    "Leo",
+    "Lucía",
+    "Luis",
+    "Manuel",
+    "Marco",
+    "Marcos",
+    "María",
+    "Marta",
+    "Mateo",
+    "Miguel",
+    "Mónica",
+    "Natalia",
+    "Nicolás",
+    "Nuria",
+    "Olga",
+    "Omar",
+    "Pablo",
+    "Patricia",
+    "Paula",
+    "Pedro",
+    "Pilar",
+    "Gonzalo",
+    "Quique",
+    "Quintín",
+    "Quirino",
+    "Quiteria",
+    "Qasem",
+    # 30 personas que empiezan por R (al final)
+    "Rafael",
+    "Ramiro",
+    "Ramon",
+    "Raquel",
+    "Raul",
+    "Rebeca",
+    "Regina",
+    "Renata",
+    "Renato",
+    "Ricard",
+    "Ricardo",
+    "Rita",
+    "Roberto",
+    "Rocio",
+    "Rodrigo",
+    "Rogelio",
+    "Rolan",
+    "Roldan",
+    "Roman",
+    "Romualdo",
+    "Roque",
+    "Rosa",
+    "Rosalia",
+    "Rosana",
+    "Rosario",
+    "Ruben",
+    "Rene",
+    "Rufino",
+    "Ruperto",
+    "Ruth",
+]
+
 lista_de_espera: list[str] = []
 TOPE_AFORO = 25
-personas_apuntadas = otras_personas
+personas_apuntadas = personas_a
 
 print(f"Total de nombres en la lista: {len(personas_apuntadas)}")
 personas_apuntadas = set(personas_apuntadas)
@@ -396,64 +565,51 @@ print(personas_apuntadas)
 print("-" * 40)
 
 letras_seleccionadas: list[str] = []
+letra: chr = "A"
 
 while len(personas_apuntadas) > TOPE_AFORO:
-    letra = generar_letra()
+    print("=" * 40)
+    fin: chr = (personas_apuntadas[-1][0])
+    letra = generar_letra(ord(letra),ord(fin))
     print(f"LETRA ALEATORIA: {letra}")
-    while len(letras_seleccionadas) != 0 and letra <= letras_seleccionadas[-1]:
-        """Si vuelve a salir una letra repetira o es inferior ALBATECICAMENTE seguimos en este bucle hasta que no lo sea"""
-        # len(letras_seleccionadas) != 0 para validar que tengo letras en la lista, inicalmente no tendremos nada
-        # letra <= letras_seleccionadas[-1] para que la nueva letra aleatoria no sea menor o igual a la actual
-        
-        print(
-            f"Letra '{letra}' no válida (es anterior o igual a '{letras_seleccionadas[-1]}'). Generando otra..."
-        )
-        letra = generar_letra()
-        print(f"LETRA INTENTO: {letra}")
-        sleep(3)
-        
-        # Falta validar si la letra es Z y son más de 25 personas que empieza su nombre por Z, en ese caso el bucle sería infinito
-        # PORQUE LA CONDICION NO CUBRE EL HECHO DE QUE NO HAY LETRA MAYOR A Z, 
-        # y que si la cantidad de personas que tienen la misma letra(sea Z, Y ....) es mayor al tope tambien daria bucle infinito
-        
-        # if letra == "Z" && letras_seleccionadas[-1] == "Z":
-            # si letra es Z y la ultima era Z quiere decir que todos los nombres en la lista empiezan por Z y sobrepasan el tope
-        # pero sigue faltando en el caso de que Y/W/X... tengan más del tope
-        
-        
-                
-
-    print(f"LETRA ALEATORIA VÁLIDA: {letra}")
-    pos: int = pos_encontrado(personas_apuntadas,letra)
+    pos: int = pos_encontrado(personas_apuntadas, letra)
     if pos == -1:
-        print(
-            "No se han encontrado nombres con esa inicial ni posteriores a esa inicial"
-        )
+        print("No se han encontrado nombres con esa inicial ni posteriores")
         # si no se encuentran nombres con esa letra, no añadimos esa letra como letra seleccinada, seguimos en el bucle
     else:
-        print(f"Encontrado en: {pos}/{len(personas_apuntadas)}")
-        letras_seleccionadas.append(letra)
-        print("LETRAS YA SELECCIONADAS")
-        print(letras_seleccionadas)
-        print("======= Lista de espera")
-        lista_de_espera.extend(personas_apuntadas[:pos])
-        # Se envían a la lista de espera las personas anteriores a 'pos
-        print("-" * 20)
-        print(lista_de_espera)
-        print("-" * 20)
+        if pos == 0:
+            print("Se ha encontrado la misma letra")
+            if personas_apuntadas[0][0].upper() == personas_apuntadas[-1][0].upper():
+                print("Todas las personas que quedan tienen la misma inicial")
+                # seleccionamos alfabeticamente
+                exceso: int = len(personas_apuntadas) - TOPE_AFORO
+                lista_de_espera = personas_apuntadas[exceso:-1]
+                personas_apuntadas = personas_apuntadas[0:exceso]
+                break
+        else:
+            print(f"Encontrado en: {pos}/{len(personas_apuntadas)}")
+            letras_seleccionadas.append(letra)
+            print("LETRAS YA SELECCIONADAS")
+            print(letras_seleccionadas)
+            print("======= Lista de espera")
+            lista_de_espera.extend(personas_apuntadas[:pos])
+            # Se envían a la lista de espera las personas anteriores a 'pos
+            print("-" * 20)
+            print(lista_de_espera)
+            print("-" * 20)
 
-        print()
-        personas_apuntadas = personas_apuntadas[pos:]
-        # Se conservan las personas a partir de 'pos'. Incluye a 'pos'
-        print("======= Personas apuntadas")
-        print("-" * 20)
-        print(personas_apuntadas)
-        print("-" * 20)
+            print()
+            personas_apuntadas = personas_apuntadas[pos:]
+            # Se conservan las personas a partir de 'pos'. Incluye a 'pos'
+            print("======= Personas apuntadas")
+            print("-" * 20)
+            print(personas_apuntadas)
+            print("-" * 20)
 
-        if len(personas_apuntadas) > TOPE_AFORO:
-            print(
-                f"AUN NO! Estas personas superan el tope({len(personas_apuntadas)}/{TOPE_AFORO}), volvemos a seleccionar"
-            )
+            if len(personas_apuntadas) > TOPE_AFORO:
+                print(
+                    f"AUN NO! Estas personas superan el tope({len(personas_apuntadas)}/{TOPE_AFORO}), volvemos a seleccionar"
+                )
 
     sleep(5)
     print()
@@ -461,9 +617,13 @@ while len(personas_apuntadas) > TOPE_AFORO:
 if personas_apuntadas == TOPE_AFORO:
     print("Aforo Completo")
 else:
-    print(f"Aforo incompleto({len(personas_apuntadas)}/{TOPE_AFORO}), agregamos la lista")
+    print(
+        f"Aforo incompleto({len(personas_apuntadas)}/{TOPE_AFORO}), agregamos la lista"
+    )
     faltan = TOPE_AFORO - len(personas_apuntadas)
     personas_apuntadas.extend(lista_de_espera[:faltan])
+    # añadimos las persona que faltan, desde la primera hasta la cantidad que faltan
+    # anteriores a faltan
 print("=" * 40)
 print("Finalmente hemos obtenido esta lista de espera")
 for i, persona in enumerate(personas_apuntadas):
