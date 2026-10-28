@@ -614,7 +614,7 @@ while len(personas_apuntadas) > TOPE_AFORO:
     sleep(5)
     print()
 
-if personas_apuntadas == TOPE_AFORO:
+if len(personas_apuntadas) == TOPE_AFORO:
     print("Aforo Completo")
 else:
     print(
