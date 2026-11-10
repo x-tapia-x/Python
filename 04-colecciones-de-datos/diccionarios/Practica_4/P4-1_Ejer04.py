@@ -2,7 +2,7 @@ agenda: dict = {}
 agenda: dict = {
     "Geison": 623333011,
     "Gio": 600600600,
-    "Alica": 6565656,
+    "Alicia": 6565656,
     "Aaron": 644443333
 }
 

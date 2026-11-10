@@ -15,5 +15,5 @@ print(f"Defensa 1: {defensa1}")
 defensa2 = random.randint(1, 16)
 print(f"Defensa 2: {defensa2}")
 
-jugadores=[[p1, ataque1, defensa1], [p2, ataque2, defensa2]]
+jugadores = [[p1, ataque1, defensa1], [p2, ataque2, defensa2]]
 print(f"Info jugadores: {jugadores}")
