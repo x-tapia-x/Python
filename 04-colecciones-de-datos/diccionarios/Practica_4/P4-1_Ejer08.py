@@ -33,6 +33,7 @@ while opt != 5:
     print("2. Eliminar usuario")
     print("3. Cambiar contraseña")
     print("4. Listar usuarios")
+    print("5. Salir")
     opt = int(input("Opción Elegida: "))
 
     match opt:
@@ -63,7 +64,9 @@ while opt != 5:
         case 3:
             u_user = input("Usuario: ")
             if usuarios.get(u_user):
-                u_new_pass:str=input("Nueva contraseña")
+                u_new_pass:str=input("Nueva contraseña: ")
+                usuarios[u_user]["password"] = u_new_pass
+                print("Contraseña cambiada con exito")
             else:
                 print("No existe")
         case 4:
@@ -72,6 +75,8 @@ while opt != 5:
                 print("Nombre: ",datos["nombre"])
                 print("Apellido: ",datos["apellido"])
                 print("Contraseña: ",datos["password"])
+        case 5:
+            print("Saliendo")
         case _:
             print("Opcion no valida")
 
