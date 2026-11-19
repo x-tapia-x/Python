@@ -1,0 +1,75 @@
+GUÍA DE REPASO PRÁCTICO DE PYTHON
+=================================
+
+Contenido (4 archivos .py):
+01_fundamentos.py
+  Variables, tipos, literales, conversiones, cadenas, operadores,
+  entrada/salida, print, input, formatos, funciones predefinidas.
+
+02_control_y_funciones.py
+  if/elif/else, if reducido, match/case, while, for, range,
+  break, continue, zip, funciones, parámetros, args/kwargs,
+  variables locales/globales y return múltiple.
+
+03_secuencias.py
+  Listas, índices, slicing, métodos, copias, listas anidadas,
+  tuplas, desempaquetado, range, set y frozenset.
+
+04_diccionarios.py
+  Crear, consultar, get, añadir, setdefault, update, eliminar,
+  recorrer, copiar, operaciones con keys y diccionarios anidados.
+
+CÓMO USARLO
+1. Descarga y descomprime el ZIP.
+2. Abre cada archivo .py con IDLE, Thonny, VS Code o el editor que uses.
+3. Ejecuta el archivo completo.
+4. Después tapa los comentarios y trata de explicar qué hace cada línea.
+5. Modifica valores y vuelve a ejecutar para comprobar qué cambia.
+
+COLECCIONES EN PYTHON: DIFERENCIAS Y CUÁNDO USAR CADA UNA
+---------------------------------------------------------
+1. LISTAS -> list [1, 2, 3]
+   - Características: Ordenadas, mutables (se pueden modificar) y admiten duplicados.
+   - Para qué se usan: Colecciones de elementos que van a crecer, encoger o cambiar
+     durante el programa (ej. carrito de compra, lista de tareas, notas de alumnos).
+
+2. TUPLAS -> tuple (1, 2, 3)
+   - Características: Ordenadas, INMUTABLES (no se pueden modificar) y admiten duplicados.
+   - Para qué se usan: Datos fijos que no deben alterarse por accidente, son más ligeras
+     en memoria que las listas y sirven como claves de diccionario (ej. coordenadas (x, y),
+     fechas, configuración constante, devolver varios valores en un return).
+
+3. CONJUNTOS -> set {1, 2, 3}  (Nota: el vacío se crea con set(), no con {})
+   - Características: NO ordenados (sin índices), mutables y NO admiten duplicados.
+   - Para qué se usan: Eliminar elementos repetidos automáticamente, comprobar muy rápido
+     si un elemento existe ("x in conjunto") y hacer operaciones matemáticas de conjuntos
+     como unión, intersección o diferencia (ej. etiquetas únicas, usuarios conectados).
+
+4. DICCIONARIOS -> dict {"clave": "valor"}
+   - Características: Pares clave-valor, mutables y con CLAVES únicas (no repetibles).
+   - Para qué se usan: Buscar información al instante usando un identificador en lugar
+     de una posición numérica, o representar objetos con atributos (ej. ficha de un
+     usuario con nombre/edad, agenda telefónica, inventario producto -> precio).
+
+RESUMEN RÁPIDO PARA ELEGIR EN EL EXAMEN
+- ¿Necesitas modificar los datos y mantener un orden?       -> list
+- ¿Los datos son fijos y no deben cambiar?                 -> tuple
+- ¿Necesitas quitar duplicados o cruzar grupos de datos?    -> set
+- ¿Necesitas asociar cada dato a un nombre o clave única?  -> dict
+
+IMPORTANTE PARA EL EXAMEN
+- input() devuelve str: convierte con int() o float() si necesitas números.
+- range(fin) NO incluye fin.
+- En slicing, el índice final tampoco se incluye.
+- append añade un elemento; extend añade los elementos de una secuencia.
+- remove elimina por valor; pop elimina por índice y devuelve lo eliminado.
+- b = a no copia una lista: crea otra referencia a la misma lista.
+- dict[clave] puede dar KeyError; dict.get(clave) evita ese error.
+- in aplicado a un diccionario comprueba las CLAVES.
+- break termina el bucle; continue salta a la siguiente vuelta.
+- return devuelve un resultado y termina la función.
+- == compara contenido; is compara identidad.
+
+Nota: el contenido sigue los cuatro apuntes adjuntos. Se han añadido ejemplos
+prácticos y comentarios explicativos. Algunas erratas de los apuntes se han
+normalizado en el código para que los ejemplos sean ejecutables.
